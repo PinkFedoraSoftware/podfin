@@ -1,0 +1,30 @@
+name: Simulator build
+
+# Checks that Podfin.xcodeproj still builds for the iOS Simulator. GitHub's macOS
+# runners only have current Xcode, so this can't use the iOS 9.3 runtime; it just
+# catches project and compile errors. macOS minutes cost more, so it only runs when
+# the Xcode project changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - Podfin.xcodeproj/**
+      - tools/gen-xcodeproj.py
+      - .github/workflows/simulator.yml
+
+jobs:
+  build-simulator:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Project is up to date with Sources/
+        run: |
+          python3 tools/gen-xcodeproj.py
+          git diff --exit-code Podfin.xcodeproj
+      - name: Build for the Simulator
+        # Current Xcode's minimum is iOS 12 and it has no i386, so override both here only.
+        run: |
+          xcodebuild -project Podfin.xcodeproj -scheme Podfin -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build IPHONEOS_DEPLOYMENT_TARGET=12.0 ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO build
+          plutil -p build/Build/Products/Debug-iphonesimulator/Podfin.app/Info.plist

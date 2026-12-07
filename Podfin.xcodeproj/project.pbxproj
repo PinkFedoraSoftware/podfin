@@ -1,0 +1,376 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 48;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1E91B57D7D46501D60697DEA /* PFAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = B4F60B96D4411B4EABD686AD /* PFAppDelegate.m */; };
+		64E8AE3E543BF224E6BA434D /* PFArtworkCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 88E6684103709B94E810F56F /* PFArtworkCell.m */; };
+		960EE9CFD763F3454472E09A /* PFBaseTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8AA5B7027316A832936E88DA /* PFBaseTableViewController.m */; };
+		33B60DA9877471B2CE435BFB /* PFIcons.m in Sources */ = {isa = PBXBuildFile; fileRef = 30FBA6840D00D7AFF66F00DD /* PFIcons.m */; };
+		012CDD58D8AEC07751B43F04 /* PFImageLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = D6BCC4717E10D7DA7842DC8D /* PFImageLoader.m */; };
+		F530EFEB453A55D816478DAD /* PFJellyfinClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 3D647DBAE9A77D646096AEE1 /* PFJellyfinClient.m */; };
+		31422D4B4B906AA4D28A9208 /* PFKeychain.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D973BEC704B41CE3F8CCA14 /* PFKeychain.m */; };
+		37F8EC749F833AC797A96468 /* PFLibraryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8018B90B4100D9A15C180630 /* PFLibraryViewController.m */; };
+		496F717F46C7DC6DED9BF3A1 /* PFMiniPlayerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 30281BF04A8017C9BA87BEDB /* PFMiniPlayerView.m */; };
+		48CDDC293EC648F8E940AAEF /* PFNowPlayingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CE3D9AC5430124D350F8375F /* PFNowPlayingViewController.m */; };
+		DA5D443B5C1BE97A13E2340E /* PFPlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 66C7CE29B36B2F69D552D877 /* PFPlayer.m */; };
+		AE87CF20E75F82E6F4B99E4F /* PFSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 64A9858B74BFAB6910E0648B /* PFSettingsViewController.m */; };
+		BA89AA2FBE631FA1C6F2BAA5 /* PFSignInViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 718776E8E2FD0565B1A07208 /* PFSignInViewController.m */; };
+		E7EDDAEAC8D0414C32EDF444 /* PFTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = DB6417475F3C285ED81BCCE5 /* PFTheme.m */; };
+		25658C39B7DF9759AD6EFF7D /* PFTrackListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 001E62FAE9CCB01E539FE72E /* PFTrackListViewController.m */; };
+		EB8F380192E34789E64538F2 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 2CF071218BA49EDE7228C081 /* main.m */; };
+		5C56CD2C00E012B5541D979C /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E77D675B45C6A6B564851AC0 /* UIKit.framework */; };
+		DBE9F77BAD8D6AA40DA927D6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1CB6D7945B4E8BFF5C9E305 /* Foundation.framework */; };
+		0D50D954931CF8EA6FE9C08E /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A8239ADA37E8944913AFB4ED /* AVFoundation.framework */; };
+		503B7CF90CDFFC9CFA55A223 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69B210C5F66C5646A682013F /* MediaPlayer.framework */; };
+		67C83CB887AF8E6DE91E4E44 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FB96AED4CCF0177D0123519F /* CoreMedia.framework */; };
+		315B3E0124E79B64B629B65E /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 524F93A7F8CCF28DAEC4EF3A /* Security.framework */; };
+		9CBC7F6687281DD7809660DF /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03845FACC1E291EA56A398E1 /* QuartzCore.framework */; };
+		BABBEF876A804518656D4307 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0945B3937B8EBE9AFAC35E07 /* CoreGraphics.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F5BF48AA40CAD7891EB709FC /* Podfin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Podfin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC1E370183ACBE03716BF8D6 /* PFAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFAppDelegate.h; sourceTree = "<group>"; };
+		B4F60B96D4411B4EABD686AD /* PFAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFAppDelegate.m; sourceTree = "<group>"; };
+		C0A7CE95C665A626D130F574 /* PFArtworkCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFArtworkCell.h; sourceTree = "<group>"; };
+		88E6684103709B94E810F56F /* PFArtworkCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFArtworkCell.m; sourceTree = "<group>"; };
+		CF4D9A3BA68AB4E6481A09DB /* PFBaseTableViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFBaseTableViewController.h; sourceTree = "<group>"; };
+		8AA5B7027316A832936E88DA /* PFBaseTableViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFBaseTableViewController.m; sourceTree = "<group>"; };
+		4C070A9E36098D3273334352 /* PFIcons.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFIcons.h; sourceTree = "<group>"; };
+		30FBA6840D00D7AFF66F00DD /* PFIcons.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFIcons.m; sourceTree = "<group>"; };
+		BAE6FF38693A2D25ACB33A44 /* PFImageLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFImageLoader.h; sourceTree = "<group>"; };
+		D6BCC4717E10D7DA7842DC8D /* PFImageLoader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFImageLoader.m; sourceTree = "<group>"; };
+		E1AA5B6C15D3A283DB99474B /* PFJellyfinClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFJellyfinClient.h; sourceTree = "<group>"; };
+		3D647DBAE9A77D646096AEE1 /* PFJellyfinClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFJellyfinClient.m; sourceTree = "<group>"; };
+		BC8A9D18A51B24BCEF68E5F3 /* PFKeychain.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFKeychain.h; sourceTree = "<group>"; };
+		8D973BEC704B41CE3F8CCA14 /* PFKeychain.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFKeychain.m; sourceTree = "<group>"; };
+		0A27A1BDE411E660719D5FED /* PFLibraryViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFLibraryViewController.h; sourceTree = "<group>"; };
+		8018B90B4100D9A15C180630 /* PFLibraryViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFLibraryViewController.m; sourceTree = "<group>"; };
+		BA0A1B0FF3C1B392FEB07B34 /* PFMiniPlayerView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFMiniPlayerView.h; sourceTree = "<group>"; };
+		30281BF04A8017C9BA87BEDB /* PFMiniPlayerView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFMiniPlayerView.m; sourceTree = "<group>"; };
+		6930FAE9E82C7A53785A3A93 /* PFNowPlayingViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFNowPlayingViewController.h; sourceTree = "<group>"; };
+		CE3D9AC5430124D350F8375F /* PFNowPlayingViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFNowPlayingViewController.m; sourceTree = "<group>"; };
+		202F0D4A46D31526D71AADBD /* PFPlayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFPlayer.h; sourceTree = "<group>"; };
+		66C7CE29B36B2F69D552D877 /* PFPlayer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFPlayer.m; sourceTree = "<group>"; };
+		AC788C0FE89BB981F42EE849 /* PFSettingsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFSettingsViewController.h; sourceTree = "<group>"; };
+		64A9858B74BFAB6910E0648B /* PFSettingsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFSettingsViewController.m; sourceTree = "<group>"; };
+		CCFC68D880B39649D47D399B /* PFSignInViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFSignInViewController.h; sourceTree = "<group>"; };
+		718776E8E2FD0565B1A07208 /* PFSignInViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFSignInViewController.m; sourceTree = "<group>"; };
+		E3ACFDD8EEF8B72CACC9F834 /* PFTheme.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFTheme.h; sourceTree = "<group>"; };
+		DB6417475F3C285ED81BCCE5 /* PFTheme.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFTheme.m; sourceTree = "<group>"; };
+		6EE606AD01986CB6A29E9F50 /* PFTrackListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PFTrackListViewController.h; sourceTree = "<group>"; };
+		001E62FAE9CCB01E539FE72E /* PFTrackListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PFTrackListViewController.m; sourceTree = "<group>"; };
+		2CF071218BA49EDE7228C081 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		B22926E02D1FAD2EB6A83FFD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AD51D5F7FA136508FDF6F6EF /* entitlements.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = entitlements.plist; sourceTree = "<group>"; };
+		53A2B02721BC8B70D509C5DF /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
+		E77D675B45C6A6B564851AC0 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		F1CB6D7945B4E8BFF5C9E305 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		A8239ADA37E8944913AFB4ED /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		69B210C5F66C5646A682013F /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		FB96AED4CCF0177D0123519F /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		524F93A7F8CCF28DAEC4EF3A /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		03845FACC1E291EA56A398E1 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		0945B3937B8EBE9AFAC35E07 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C18F88D444D8FE65E18D39E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C56CD2C00E012B5541D979C /* UIKit.framework in Frameworks */,
+				DBE9F77BAD8D6AA40DA927D6 /* Foundation.framework in Frameworks */,
+				0D50D954931CF8EA6FE9C08E /* AVFoundation.framework in Frameworks */,
+				503B7CF90CDFFC9CFA55A223 /* MediaPlayer.framework in Frameworks */,
+				67C83CB887AF8E6DE91E4E44 /* CoreMedia.framework in Frameworks */,
+				315B3E0124E79B64B629B65E /* Security.framework in Frameworks */,
+				9CBC7F6687281DD7809660DF /* QuartzCore.framework in Frameworks */,
+				BABBEF876A804518656D4307 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4EAE695AD1F489F78EA3E1C6 = {
+			isa = PBXGroup;
+			children = (
+				383D757645B5B01E5BF68DAC /* Sources */,
+				78293C213848B86FA7E3E3C8 /* Resources */,
+				AD51D5F7FA136508FDF6F6EF /* entitlements.plist */,
+				53A2B02721BC8B70D509C5DF /* Makefile */,
+				5A559843A90E30B141C300FB /* Frameworks */,
+				2AC8BA37DAC32D5437812408 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		383D757645B5B01E5BF68DAC /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				AC1E370183ACBE03716BF8D6 /* PFAppDelegate.h */,
+				B4F60B96D4411B4EABD686AD /* PFAppDelegate.m */,
+				C0A7CE95C665A626D130F574 /* PFArtworkCell.h */,
+				88E6684103709B94E810F56F /* PFArtworkCell.m */,
+				CF4D9A3BA68AB4E6481A09DB /* PFBaseTableViewController.h */,
+				8AA5B7027316A832936E88DA /* PFBaseTableViewController.m */,
+				4C070A9E36098D3273334352 /* PFIcons.h */,
+				30FBA6840D00D7AFF66F00DD /* PFIcons.m */,
+				BAE6FF38693A2D25ACB33A44 /* PFImageLoader.h */,
+				D6BCC4717E10D7DA7842DC8D /* PFImageLoader.m */,
+				E1AA5B6C15D3A283DB99474B /* PFJellyfinClient.h */,
+				3D647DBAE9A77D646096AEE1 /* PFJellyfinClient.m */,
+				BC8A9D18A51B24BCEF68E5F3 /* PFKeychain.h */,
+				8D973BEC704B41CE3F8CCA14 /* PFKeychain.m */,
+				0A27A1BDE411E660719D5FED /* PFLibraryViewController.h */,
+				8018B90B4100D9A15C180630 /* PFLibraryViewController.m */,
+				BA0A1B0FF3C1B392FEB07B34 /* PFMiniPlayerView.h */,
+				30281BF04A8017C9BA87BEDB /* PFMiniPlayerView.m */,
+				6930FAE9E82C7A53785A3A93 /* PFNowPlayingViewController.h */,
+				CE3D9AC5430124D350F8375F /* PFNowPlayingViewController.m */,
+				202F0D4A46D31526D71AADBD /* PFPlayer.h */,
+				66C7CE29B36B2F69D552D877 /* PFPlayer.m */,
+				AC788C0FE89BB981F42EE849 /* PFSettingsViewController.h */,
+				64A9858B74BFAB6910E0648B /* PFSettingsViewController.m */,
+				CCFC68D880B39649D47D399B /* PFSignInViewController.h */,
+				718776E8E2FD0565B1A07208 /* PFSignInViewController.m */,
+				E3ACFDD8EEF8B72CACC9F834 /* PFTheme.h */,
+				DB6417475F3C285ED81BCCE5 /* PFTheme.m */,
+				6EE606AD01986CB6A29E9F50 /* PFTrackListViewController.h */,
+				001E62FAE9CCB01E539FE72E /* PFTrackListViewController.m */,
+				2CF071218BA49EDE7228C081 /* main.m */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		78293C213848B86FA7E3E3C8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B22926E02D1FAD2EB6A83FFD /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5A559843A90E30B141C300FB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E77D675B45C6A6B564851AC0 /* UIKit.framework */,
+				F1CB6D7945B4E8BFF5C9E305 /* Foundation.framework */,
+				A8239ADA37E8944913AFB4ED /* AVFoundation.framework */,
+				69B210C5F66C5646A682013F /* MediaPlayer.framework */,
+				FB96AED4CCF0177D0123519F /* CoreMedia.framework */,
+				524F93A7F8CCF28DAEC4EF3A /* Security.framework */,
+				03845FACC1E291EA56A398E1 /* QuartzCore.framework */,
+				0945B3937B8EBE9AFAC35E07 /* CoreGraphics.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2AC8BA37DAC32D5437812408 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* Podfin.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* Podfin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF064009BFBAE8E986428C4F /* Build configuration list for PBXNativeTarget "Podfin" */;
+			buildPhases = (
+				C4D5163706E5908DC9E032F3 /* Sources */,
+				C18F88D444D8FE65E18D39E9 /* Frameworks */,
+				4FDAD6DB49035FA75C21467D /* Resources */,
+				58B5A997F94EE494843EF42D /* Adjust Info.plist for the Simulator */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Podfin;
+			productName = Podfin;
+			productReference = F5BF48AA40CAD7891EB709FC /* Podfin.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0910;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 9.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A1806D8FE767B99D399E13F3 /* Build configuration list for PBXProject "Podfin" */;
+			compatibilityVersion = "Xcode 8.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4EAE695AD1F489F78EA3E1C6;
+			productRefGroup = 2AC8BA37DAC32D5437812408 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* Podfin */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4FDAD6DB49035FA75C21467D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		58B5A997F94EE494843EF42D /* Adjust Info.plist for the Simulator */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Adjust Info.plist for the Simulator";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "PLIST=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif [ \"${PLATFORM_NAME}\" = \"iphonesimulator\" ]; then\n  /usr/libexec/PlistBuddy -c \"Delete :UIRequiredDeviceCapabilities\" \"$PLIST\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Delete :CFBundleSupportedPlatforms\" \"$PLIST\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Add :CFBundleSupportedPlatforms array\" -c \"Add :CFBundleSupportedPlatforms:0 string iPhoneSimulator\" \"$PLIST\"\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C4D5163706E5908DC9E032F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E91B57D7D46501D60697DEA /* PFAppDelegate.m in Sources */,
+				64E8AE3E543BF224E6BA434D /* PFArtworkCell.m in Sources */,
+				960EE9CFD763F3454472E09A /* PFBaseTableViewController.m in Sources */,
+				33B60DA9877471B2CE435BFB /* PFIcons.m in Sources */,
+				012CDD58D8AEC07751B43F04 /* PFImageLoader.m in Sources */,
+				F530EFEB453A55D816478DAD /* PFJellyfinClient.m in Sources */,
+				31422D4B4B906AA4D28A9208 /* PFKeychain.m in Sources */,
+				37F8EC749F833AC797A96468 /* PFLibraryViewController.m in Sources */,
+				496F717F46C7DC6DED9BF3A1 /* PFMiniPlayerView.m in Sources */,
+				48CDDC293EC648F8E940AAEF /* PFNowPlayingViewController.m in Sources */,
+				DA5D443B5C1BE97A13E2340E /* PFPlayer.m in Sources */,
+				AE87CF20E75F82E6F4B99E4F /* PFSettingsViewController.m in Sources */,
+				BA89AA2FBE631FA1C6F2BAA5 /* PFSignInViewController.m in Sources */,
+				E7EDDAEAC8D0414C32EDF444 /* PFTheme.m in Sources */,
+				25658C39B7DF9759AD6EFF7D /* PFTrackListViewController.m in Sources */,
+				EB8F380192E34789E64538F2 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B9770C29D15F3BE4ABFE3F21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		77386911F97D09C9A435ADCB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		320176E9F58FF63CF3623372 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Resources/Info.plist;
+				OTHER_CFLAGS = "-Wall -Wunguarded-availability";
+				PRODUCT_BUNDLE_IDENTIFIER = net.jeremedia.podfin;
+				PRODUCT_NAME = Podfin;
+			};
+			name = Debug;
+		};
+		D2D5A23593CBC9AE9B055747 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Resources/Info.plist;
+				OTHER_CFLAGS = "-Wall -Wunguarded-availability";
+				PRODUCT_BUNDLE_IDENTIFIER = net.jeremedia.podfin;
+				PRODUCT_NAME = Podfin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1806D8FE767B99D399E13F3 /* Build configuration list for PBXProject "Podfin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9770C29D15F3BE4ABFE3F21 /* Debug */,
+				77386911F97D09C9A435ADCB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF064009BFBAE8E986428C4F /* Build configuration list for PBXNativeTarget "Podfin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				320176E9F58FF63CF3623372 /* Debug */,
+				D2D5A23593CBC9AE9B055747 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

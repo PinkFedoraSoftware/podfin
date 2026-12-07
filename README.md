@@ -31,6 +31,7 @@ and uploads the .ipa as a build artifact.
 
 macOS is not a supported build host: current Xcode dropped armv7 and iOS 9 targets, so Theos on
 macOS Tahoe would need an old toolchain (untested). Build on Arch, or download the .ipa from CI.
+To preview the app on a Mac, use the Simulator project below.
 
 ### Why the 10.3 SDK and not 9.3
 
@@ -40,6 +41,62 @@ at iOS 9.0 (`TARGET := iphone:clang:10.3:9.0`). `-Wunguarded-availability` turns
 iOS 10 API into a build error. `tools/patch-sdk.sh` restores the armv7-only
 `objc_msgSend_stret` exports that Theos's SDK strips, and the app links `libgcc_s.1` for the
 armv7 SjLj unwinder.
+
+## Run in the iOS 9.3 Simulator (Mac)
+
+`Podfin.xcodeproj` builds the same `Sources/` for the Simulator, so you can try the app on a
+Mac without the iPod. It's only for the Simulator; the .ipa for the iPod still comes from the
+Arch build above.
+
+### 1. Install Xcode
+
+Use **Xcode 10.1** on macOS High Sierra 10.13.6 (or **Xcode 9.4.1** on 10.13.2 to 10.13.5).
+Newer Xcode can't run the iOS 9 Simulator.
+
+1. Sign in at <https://developer.apple.com/download/all/> with a free Apple ID and search for
+   "Xcode 10.1" (or 9.4.1). Download the `.xip`.
+2. Double-click the `.xip` to expand it, and move `Xcode.app` to `/Applications`.
+3. Open Xcode once, accept the licence and let it install its components.
+4. In Terminal: `sudo xcode-select -s /Applications/Xcode.app`
+
+### 2. Install the iOS 9.3 Simulator runtime
+
+1. In Xcode, open **Xcode > Preferences > Components**.
+2. Under **Simulators**, click the download button next to **iOS 9.3 Simulator** and wait for
+   it to finish (about 1 GB).
+3. Check it's there: `xcrun simctl list runtimes` should list `iOS 9.3`.
+
+If iOS 9.3 isn't offered in your Xcode's list, Xcode 9.4.1 offers it.
+
+### 3. Run Podfin
+
+From the repository folder in Terminal:
+
+```sh
+tools/run-simulator.sh
+```
+
+This creates an "iPhone 5" Simulator on iOS 9.3 (same 320x568 screen as the iPod touch 5th
+gen), builds Podfin, installs it and opens it. Run it again after you change the code.
+
+Or in Xcode: open `Podfin.xcodeproj`, pick **Podfin > iPhone 5 (9.3)** in the toolbar's
+device menu (add one in **Window > Devices and Simulators > Simulators > +** if it's missing),
+and press **Run** (⌘R).
+
+### Simulator notes
+
+- **HTTPS:** the iOS 9.3 Simulator has the same old root certificates as the iPod, so it
+  doesn't trust Let's Encrypt. Download <https://letsencrypt.org/certs/isrgrootx1.der> on the
+  Mac and drag it onto the Simulator window, then tap **Install** in the profile that opens.
+  Without it, sign-in fails with error -1202.
+- Audio plays through the Mac's speakers. Lock-screen controls can be checked with
+  **Hardware > Lock** in the Simulator.
+- The Simulator runs Intel (i386/x86_64) code, not armv7, so a few device-only problems
+  won't show here. Check on the iPod before calling something done.
+- After adding or removing a file in `Sources/`, regenerate the project with
+  `python3 tools/gen-xcodeproj.py` (the Theos build picks up new files on its own).
+  A GitHub Actions check (`simulator.yml`) builds the project with current Xcode whenever it
+  changes.
 
 ## Install on the iPod
 
