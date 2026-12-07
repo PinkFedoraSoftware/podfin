@@ -13,6 +13,7 @@
 		self.imageView.clipsToBounds = YES;
 		self.textLabel.font = [UIFont systemFontOfSize:17];
 		self.detailTextLabel.font = [UIFont systemFontOfSize:13];
+		[PFTheme styleCell:self grouped:NO];
 		self.detailTextLabel.textColor = PFSecondaryTextColor;
 		self.separatorInset = UIEdgeInsetsMake(0, 15 + size + 12, 0, 0);
 	}

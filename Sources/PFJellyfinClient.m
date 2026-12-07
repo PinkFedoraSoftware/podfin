@@ -5,7 +5,7 @@
 NSString *const PFClientDidSignOutNotification = @"PFClientDidSignOutNotification";
 
 static NSString *const PFClientName = @"Podfin";
-static NSString *const PFClientVersion = @"0.1.0";
+static NSString *const PFClientVersion = @"0.2.0";
 static NSString *const PFSessionAccount = @"session";
 static const double PFTicksPerSecond = 10000000.0;
 

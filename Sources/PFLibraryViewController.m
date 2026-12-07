@@ -160,6 +160,7 @@ static const NSUInteger PFPageSize = 100;
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 	if (indexPath.section == 0) {
 		UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Shuffle"] ?: [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Shuffle"];
+		[PFTheme styleCell:cell grouped:NO];
 		cell.textLabel.text = @"Shuffle All";
 		cell.textLabel.textColor = PFTintColor;
 		return cell;

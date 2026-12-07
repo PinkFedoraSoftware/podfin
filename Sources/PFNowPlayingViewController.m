@@ -35,12 +35,12 @@ static NSString *PFFormatTime(NSTimeInterval seconds) {
 
 - (void)viewDidLoad {
 	[super viewDidLoad];
-	self.view.backgroundColor = [UIColor whiteColor];
+	self.view.backgroundColor = [PFTheme backgroundColor];
 	self.view.tintColor = PFTintColor;
 
 	self.closeButton = [UIButton buttonWithType:UIButtonTypeSystem];
 	[self.closeButton setImage:[self chevronImage] forState:UIControlStateNormal];
-	self.closeButton.tintColor = [UIColor colorWithWhite:0.75 alpha:1];
+	self.closeButton.tintColor = [PFTheme isDark] ? [UIColor colorWithWhite:0.4 alpha:1] : [UIColor colorWithWhite:0.75 alpha:1];
 	[self.closeButton addTarget:self action:@selector(close) forControlEvents:UIControlEventTouchUpInside];
 	[self.view addSubview:self.closeButton];
 
@@ -53,7 +53,7 @@ static NSString *PFFormatTime(NSTimeInterval seconds) {
 	self.scrubber = [[UISlider alloc] init];
 	[self.scrubber setThumbImage:[self thumbImage] forState:UIControlStateNormal];
 	self.scrubber.minimumTrackTintColor = PFTintColor;
-	self.scrubber.maximumTrackTintColor = [UIColor colorWithWhite:0.85 alpha:1];
+	self.scrubber.maximumTrackTintColor = [PFTheme isDark] ? [UIColor colorWithWhite:0.3 alpha:1] : [UIColor colorWithWhite:0.85 alpha:1];
 	[self.scrubber addTarget:self action:@selector(scrubStarted) forControlEvents:UIControlEventTouchDown];
 	[self.scrubber addTarget:self action:@selector(scrubMoved) forControlEvents:UIControlEventValueChanged];
 	[self.scrubber addTarget:self action:@selector(scrubEnded) forControlEvents:UIControlEventTouchUpInside | UIControlEventTouchUpOutside | UIControlEventTouchCancel];
@@ -65,6 +65,7 @@ static NSString *PFFormatTime(NSTimeInterval seconds) {
 	self.titleLabel = [[UILabel alloc] init];
 	self.titleLabel.font = [UIFont systemFontOfSize:19 weight:UIFontWeightSemibold];
 	self.titleLabel.textAlignment = NSTextAlignmentCenter;
+	self.titleLabel.textColor = [PFTheme primaryTextColor];
 	[self.view addSubview:self.titleLabel];
 	self.artistLabel = [[UILabel alloc] init];
 	self.artistLabel.font = [UIFont systemFontOfSize:17];
@@ -75,10 +76,11 @@ static NSString *PFFormatTime(NSTimeInterval seconds) {
 	self.previousButton = [self transportButton:[PFIcons previousIconOfSize:22] action:@selector(previous)];
 	self.playButton = [self transportButton:[PFIcons playIconOfSize:30] action:@selector(togglePlayPause)];
 	self.nextButton = [self transportButton:[PFIcons nextIconOfSize:22] action:@selector(next)];
-	for (UIButton *button in @[self.previousButton, self.playButton, self.nextButton]) button.tintColor = [UIColor blackColor];
+	for (UIButton *button in @[self.previousButton, self.playButton, self.nextButton]) button.tintColor = [PFTheme primaryTextColor];
 
 	self.volumeView = [[MPVolumeView alloc] init];
 	self.volumeView.showsRouteButton = NO;
+	self.volumeView.tintColor = [PFTheme primaryTextColor];
 	[self.view addSubview:self.volumeView];
 
 	self.repeatButton = [self toggleButton:@"Repeat" action:@selector(cycleRepeat)];
@@ -105,7 +107,7 @@ static NSString *PFFormatTime(NSTimeInterval seconds) {
 }
 
 - (UIStatusBarStyle)preferredStatusBarStyle {
-	return UIStatusBarStyleDefault;
+	return [PFTheme isDark] ? UIStatusBarStyleLightContent : UIStatusBarStyleDefault;
 }
 
 #pragma mark - Building

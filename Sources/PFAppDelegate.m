@@ -19,17 +19,31 @@
 
 	self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
 	self.window.tintColor = PFTintColor;
-	self.window.backgroundColor = [UIColor whiteColor];
+	[PFTheme applyAppearance];
+	self.window.backgroundColor = [PFTheme backgroundColor];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(showSignIn) name:PFClientDidSignOutNotification object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(playbackFailed:) name:PFPlayerPlaybackFailedNotification object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(themeChanged) name:PFThemeDidChangeNotification object:nil];
 
-	if ([PFJellyfinClient sharedClient].isSignedIn) [self showLibrary];
+	if ([PFJellyfinClient sharedClient].isSignedIn) [self showLibraryOnTab:[self startTab]];
 	else [self showSignIn];
 	[self.window makeKeyAndVisible];
 	return YES;
 }
 
-- (void)showLibrary {
+- (NSUInteger)startTab {
+	[PFSettingsViewController class]; // registers the default start tab
+	NSInteger index = [[NSUserDefaults standardUserDefaults] integerForKey:PFStartTabKey];
+	return (NSUInteger)MAX(0, MIN(index, 3));
+}
+
+- (void)themeChanged {
+	self.window.backgroundColor = [PFTheme backgroundColor];
+	if ([PFJellyfinClient sharedClient].isSignedIn) [self showLibraryOnTab:4]; // stay on Settings
+	else [self showSignIn];
+}
+
+- (void)showLibraryOnTab:(NSUInteger)selectedTab {
 	UINavigationController *(^tab)(UIViewController *, UIImage *) = ^(UIViewController *controller, UIImage *icon) {
 		UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:controller];
 		nav.tabBarItem = [[UITabBarItem alloc] initWithTitle:controller.title image:icon tag:0];
@@ -43,14 +57,14 @@
 		tab([[PFLibraryViewController alloc] initWithKind:PFLibraryKindSongs], [PFIcons songsIcon]),
 		tab([[PFSettingsViewController alloc] init], [PFIcons settingsIcon]),
 	];
-	tabs.selectedIndex = 1;
+	tabs.selectedIndex = selectedTab;
 	self.window.rootViewController = tabs;
 }
 
 - (void)showSignIn {
 	PFSignInViewController *signIn = [[PFSignInViewController alloc] init];
 	__weak typeof(self) weakSelf = self;
-	signIn.onSignedIn = ^{ [weakSelf showLibrary]; };
+	signIn.onSignedIn = ^{ [weakSelf showLibraryOnTab:[weakSelf startTab]]; };
 	self.window.rootViewController = [[UINavigationController alloc] initWithRootViewController:signIn];
 }
 

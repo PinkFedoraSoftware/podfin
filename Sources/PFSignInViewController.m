@@ -18,6 +18,7 @@
 - (void)viewDidLoad {
 	[super viewDidLoad];
 	self.title = @"Jellyfin";
+	[PFTheme styleTableView:self.tableView];
 	self.serverField = [self fieldWithPlaceholder:@"https://jellyfin.example.com"];
 	self.serverField.keyboardType = UIKeyboardTypeURL;
 	self.serverField.returnKeyType = UIReturnKeyNext;
@@ -43,6 +44,8 @@
 	field.clearButtonMode = UITextFieldViewModeWhileEditing;
 	field.delegate = self;
 	field.font = [UIFont systemFontOfSize:17];
+	field.textColor = [PFTheme primaryTextColor];
+	if ([PFTheme isDark]) field.attributedPlaceholder = [[NSAttributedString alloc] initWithString:placeholder attributes:@{NSForegroundColorAttributeName: [UIColor colorWithWhite:0.4 alpha:1]}];
 	[field addTarget:self action:@selector(updateButton) forControlEvents:UIControlEventEditingChanged];
 	return field;
 }
@@ -73,6 +76,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 	UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
 	cell.selectionStyle = UITableViewCellSelectionStyleNone;
+	[PFTheme styleCell:cell grouped:YES];
 	UITextField *field = indexPath.section == 0 ? self.serverField : (indexPath.row == 0 ? self.usernameField : self.passwordField);
 	field.frame = CGRectInset(cell.contentView.bounds, 15, 0);
 	field.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;

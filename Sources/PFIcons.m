@@ -1,4 +1,5 @@
 #import "PFIcons.h"
+#import "PFTheme.h"
 
 @implementation PFIcons
 
@@ -134,7 +135,7 @@
 
 + (UIImage *)placeholderArtworkOfSize:(CGFloat)size {
 	UIGraphicsBeginImageContextWithOptions(CGSizeMake(size, size), YES, 0);
-	[[UIColor colorWithWhite:0.93 alpha:1] set];
+	[[PFTheme placeholderBackgroundColor] set];
 	UIRectFill(CGRectMake(0, 0, size, size));
 	UIImage *note = [self songsIcon];
 	CGFloat noteSize = size * 0.45;
@@ -145,7 +146,7 @@
 	CGContextTranslateCTM(ctx, 0, size);
 	CGContextScaleCTM(ctx, 1, -1);
 	CGContextClipToMask(ctx, rect, note.CGImage);
-	CGContextSetFillColorWithColor(ctx, [UIColor colorWithWhite:0.72 alpha:1].CGColor);
+	CGContextSetFillColorWithColor(ctx, [PFTheme placeholderForegroundColor].CGColor);
 	CGContextFillRect(ctx, rect);
 	CGContextRestoreGState(ctx);
 	UIImage *image = UIGraphicsGetImageFromCurrentImageContext();

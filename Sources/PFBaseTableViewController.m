@@ -2,11 +2,13 @@
 #import "PFMiniPlayerView.h"
 #import "PFNowPlayingViewController.h"
 #import "PFPlayer.h"
+#import "PFTheme.h"
 
 @implementation PFBaseTableViewController
 
 - (void)viewDidLoad {
 	[super viewDidLoad];
+	[PFTheme styleTableView:self.tableView];
 	CGFloat width = [UIScreen mainScreen].bounds.size.width - 32;
 	PFMiniPlayerView *mini = [[PFMiniPlayerView alloc] initWithFrame:CGRectMake(0, 0, width, 44)];
 	__weak typeof(self) weakSelf = self;

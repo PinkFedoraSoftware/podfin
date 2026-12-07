@@ -6,6 +6,7 @@ Podfin looks and behaves like the stock iOS 9 Music app:
 
 - Sign in with your server address, username and password. The session is kept in the Keychain.
 - Tabs for Playlists, Artists, Albums, Songs and Settings, with artwork and paged lists.
+- Settings: Dark Mode, which library tab opens first, account details and Sign Out.
 - Album and playlist track lists, with Shuffle.
 - A mini player above the tab bar, and a full Now Playing screen with scrubbing, volume,
   Repeat (off, all, one) and Shuffle.

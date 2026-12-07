@@ -99,6 +99,7 @@ static NSString *PFFormatDuration(NSTimeInterval seconds) {
 	title.text = self.container[@"Name"];
 	title.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
 	title.numberOfLines = 2;
+	title.textColor = [PFTheme primaryTextColor];
 	[title sizeToFit];
 	title.frame = CGRectMake(x, 15, textWidth, MIN(title.frame.size.height, 44));
 	[header addSubview:title];
@@ -126,7 +127,7 @@ static NSString *PFFormatDuration(NSTimeInterval seconds) {
 	[header addSubview:shuffle];
 
 	UIView *line = [[UIView alloc] initWithFrame:CGRectMake(15, header.bounds.size.height - 0.5, width - 15, 0.5)];
-	line.backgroundColor = [UIColor colorWithWhite:0.8 alpha:1];
+	line.backgroundColor = [PFTheme separatorColor];
 	line.autoresizingMask = UIViewAutoresizingFlexibleWidth;
 	[header addSubview:line];
 	return header;
@@ -170,6 +171,7 @@ static NSString *PFFormatDuration(NSTimeInterval seconds) {
 			[cell.contentView addSubview:number];
 			cell.indentationLevel = 1;
 			cell.indentationWidth = 30;
+			[PFTheme styleCell:cell grouped:NO];
 			cell.detailTextLabel.font = [UIFont systemFontOfSize:14];
 			cell.detailTextLabel.textColor = PFSecondaryTextColor;
 		}
@@ -178,14 +180,14 @@ static NSString *PFFormatDuration(NSTimeInterval seconds) {
 		number.text = playing ? @"▶︎" : (index ? [index description] : @"");
 		number.textColor = playing ? PFTintColor : PFSecondaryTextColor;
 		cell.textLabel.text = track[@"Name"];
-		cell.textLabel.textColor = playing ? PFTintColor : [UIColor blackColor];
+		cell.textLabel.textColor = playing ? PFTintColor : [PFTheme primaryTextColor];
 		cell.detailTextLabel.text = PFFormatDuration([PFJellyfinClient durationForItem:track]);
 		return cell;
 	}
 	PFArtworkCell *cell = [tableView dequeueReusableCellWithIdentifier:@"PlaylistTrack"];
 	if (!cell) cell = [[PFArtworkCell alloc] initWithReuseIdentifier:@"PlaylistTrack" artworkSize:44];
 	cell.textLabel.text = track[@"Name"];
-	cell.textLabel.textColor = playing ? PFTintColor : [UIColor blackColor];
+	cell.textLabel.textColor = playing ? PFTintColor : [PFTheme primaryTextColor];
 	cell.detailTextLabel.text = [PFJellyfinClient artistNameForItem:track];
 	[cell loadArtworkForItem:track];
 	return cell;

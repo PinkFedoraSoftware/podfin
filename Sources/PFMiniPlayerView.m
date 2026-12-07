@@ -26,6 +26,7 @@
 
 		_titleLabel = [[UILabel alloc] init];
 		_titleLabel.font = [UIFont systemFontOfSize:14 weight:UIFontWeightMedium];
+		_titleLabel.textColor = [PFTheme primaryTextColor];
 		[self addSubview:_titleLabel];
 		_artistLabel = [[UILabel alloc] init];
 		_artistLabel.font = [UIFont systemFontOfSize:12];
