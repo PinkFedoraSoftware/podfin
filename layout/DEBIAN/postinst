@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refresh SpringBoard's app cache so the Podfin icon appears.
+su -c uicache mobile 2>/dev/null || uicache 2>/dev/null || true
+exit 0

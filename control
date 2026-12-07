@@ -1,0 +1,9 @@
+Package: net.jeremedia.podfin
+Name: Podfin
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: Jellyfin music player for iPod touch 5th gen
+Maintainer: Jeremy
+Author: Jeremy
+Section: Multimedia
+Depends: firmware (>= 9.0)
