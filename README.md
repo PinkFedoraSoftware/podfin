@@ -18,8 +18,8 @@ make package FINALPACKAGE=1     # -> packages/net.jeremedia.podfin_<version>.ipa
 CI builds the same way in an Arch Linux container on every push (`.github/workflows/build.yml`)
 and uploads the .ipa as a build artifact.
 
-macOS is not a supported build host: Xcode 14 and later can't link armv7, so Theos on macOS
-Tahoe can't build this app without an old toolchain. Build on Arch, or download the .ipa from CI.
+macOS is not a supported build host: current Xcode dropped armv7 and iOS 9 targets, so Theos on
+macOS Tahoe would need an old toolchain (untested). Build on Arch, or download the .ipa from CI.
 
 ### Why the 10.3 SDK and not 9.3
 
