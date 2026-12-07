@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Installs Theos, L1ghtmann's Linux iOS toolchain, and the iPhoneOS 10.3 SDK into $THEOS.
-# Tested on Ubuntu 24.04 x86_64. Needs: git curl xz-utils make perl rsync fakeroot clang.
+# Works on Arch Linux (reference, checked in CI) and Ubuntu 24.04, x86_64.
+# Arch:   sudo pacman -S --needed git curl xz make perl rsync zip ncurses
+# Ubuntu: sudo apt-get install -y git curl xz-utils make perl rsync zip
 set -euo pipefail
 THEOS="${THEOS:-$HOME/theos}"
 export THEOS

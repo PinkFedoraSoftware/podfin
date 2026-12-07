@@ -1,6 +1,7 @@
 TARGET := iphone:clang:10.3:9.0
 ARCHS = armv7
 INSTALL_TARGET_PROCESSES = Podfin
+PACKAGE_FORMAT = ipa
 
 include $(THEOS)/makefiles/common.mk
 

@@ -5,19 +5,20 @@ on:
   pull_request:
 
 jobs:
-  build:
+  build-arch:
     runs-on: ubuntu-24.04
+    container: archlinux:latest
     env:
-      THEOS: ${{ github.workspace }}/../theos
+      THEOS: /opt/theos
     steps:
-      - uses: actions/checkout@v4
       - name: Install build dependencies
-        run: sudo apt-get update && sudo apt-get install -y rsync fakeroot xz-utils
+        run: pacman -Syu --noconfirm --needed git curl xz make perl rsync zip fakeroot ncurses which
+      - uses: actions/checkout@v4
       - name: Set up Theos, toolchain and SDK
         run: tools/setup-theos-linux.sh
-      - name: Build package
+      - name: Build IPA
         run: make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
         with:
-          name: podfin-deb
-          path: packages/*.deb
+          name: podfin-ipa
+          path: packages/*.ipa

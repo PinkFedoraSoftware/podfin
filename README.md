@@ -6,19 +6,20 @@ This is the toolchain spike: a single screen that signs in, lists 50 random song
 them with AVPlayer through Jellyfin's universal audio endpoint. It has background audio and
 lock-screen controls. The full plan lives in the project's plan doc.
 
-## Build (Linux or WSL)
+## Build on Arch Linux
 
 ```sh
-sudo apt-get install -y git curl xz-utils make perl rsync fakeroot
+sudo pacman -S --needed git curl xz make perl rsync zip ncurses
 export THEOS=~/theos
 tools/setup-theos-linux.sh      # Theos + Linux iOS toolchain + iPhoneOS 10.3 SDK, patched for armv7
-make package FINALPACKAGE=1     # -> packages/net.jeremedia.podfin_<version>_iphoneos-arm.deb
+make package FINALPACKAGE=1     # -> packages/net.jeremedia.podfin_<version>.ipa
 ```
 
-CI runs the same steps on every push (`.github/workflows/build.yml`) and uploads the .deb.
+CI builds the same way in an Arch Linux container on every push (`.github/workflows/build.yml`)
+and uploads the .ipa as a build artifact.
 
-On macOS, install Theos with its official installer, then add the iPhoneOS 10.3 SDK and run
-`tools/patch-sdk.sh`. That path is untested so far; Linux is the reference build.
+macOS is not a supported build host: Xcode 14 and later can't link armv7, so Theos on macOS
+Tahoe can't build this app without an old toolchain. Build on Arch, or download the .ipa from CI.
 
 ### Why the 10.3 SDK and not 9.3
 
@@ -31,9 +32,13 @@ armv7 SjLj unwinder.
 
 ## Install on the iPod
 
-1. Jailbreak iOS 9.3.5 (EverPwnage), then install OpenSSH and AppSync Unified from Cydia.
-2. Either copy the .deb over and run `dpkg -i`, or let Theos do it:
-   `export THEOS_DEVICE_IP=<ipod-ip>; make package install`.
+The .ipa is fakesigned with ldid, so the iPod needs AppSync Unified to accept it.
+
+1. Jailbreak iOS 9.3.5 (EverPwnage), then install AppSync Unified from Cydia.
+2. Install the .ipa from your computer over USB with libimobiledevice, which works on Arch
+   (`sudo pacman -S ideviceinstaller`) and macOS (`brew install ideviceinstaller`):
+   `ideviceinstaller -i packages/net.jeremedia.podfin_<version>.ipa`.
+   Legacy iOS Kit's "Sideload IPA" option also works.
 
 ### TLS
 
