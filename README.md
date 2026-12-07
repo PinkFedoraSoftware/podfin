@@ -2,9 +2,19 @@
 
 A Jellyfin music player for the iPod touch 5th gen (iOS 9.3.5, 32-bit armv7, jailbroken).
 
-This is the toolchain spike: a single screen that signs in, lists 50 random songs, and streams
-them with AVPlayer through Jellyfin's universal audio endpoint. It has background audio and
-lock-screen controls. The full plan lives in the project's plan doc.
+Podfin looks and behaves like the stock iOS 9 Music app:
+
+- Sign in with your server address, username and password. The session is kept in the Keychain.
+- Tabs for Playlists, Artists, Albums, Songs and Settings, with artwork and paged lists.
+- Album and playlist track lists, with Shuffle.
+- A mini player above the tab bar, and a full Now Playing screen with scrubbing, volume,
+  Repeat (off, all, one) and Shuffle.
+- Background audio, lock-screen and headphone controls.
+- Playback is reported to Jellyfin, so play counts and "now playing" show on the server.
+
+Streams use Jellyfin's universal audio endpoint: MP3, AAC and ALAC play as stored, and anything
+else (FLAC, Opus) is transcoded to 320 kbps MP3. Seeking a transcoded song restarts the stream
+at the new position.
 
 ## Build on Arch Linux
 
