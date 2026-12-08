@@ -57,3 +57,10 @@ iOS 9 doesn't trust Let's Encrypt's ISRG Root X1. Before signing in over HTTPS, 
 root certificate (https://letsencrypt.org/certs/isrgrootx1.der, plus isrg-root-x2.der for an
 ECDSA certificate) in Safari on the iPod and install the profile. If streaming fails, the app
 shows the NSURLError code; -1202 means the certificate still isn't trusted.
+
+## App icon
+
+`tools/make-icon.py` (needs Pillow) draws the icon and writes every iOS 9 size into
+`Resources/` (`Icon-60@2x/@3x`, `Icon-40`, `Icon-Small`) plus 512/1024 px artwork in `icon/`.
+Edit the colours or shapes in the script and rerun it; `--preview` also writes a 1024 px
+`icon-preview.png`. iOS rounds the corners itself, so the PNGs are square and opaque.
