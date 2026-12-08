@@ -3,8 +3,7 @@
 
 Usage: python3 tools/make-icon.py [source.png]   # writes Resources/Icon-*.png
 Needs Pillow. iOS 9 rounds the corners itself, so the PNGs are square and opaque.
-The current source is 120 px, so sizes above that (180, 512, 1024) are upscaled;
-drop in a larger source and rerun for sharper big sizes.
+Use a 1024 px source so every size is scaled down.
 """
 import os, sys
 from PIL import Image
