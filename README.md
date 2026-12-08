@@ -117,7 +117,7 @@ shows the NSURLError code; -1202 means the certificate still isn't trusted.
 
 ## App icon
 
-`tools/make-icon.py` (needs Pillow) draws the icon and writes every iOS 9 size into
-`Resources/` (`Icon-60@2x/@3x`, `Icon-40`, `Icon-Small`) plus 512/1024 px artwork in `icon/`.
-Edit the colours or shapes in the script and rerun it; `--preview` also writes a 1024 px
-`icon-preview.png`. iOS rounds the corners itself, so the PNGs are square and opaque.
+The icon art is `icon/podfin-icon-source.png`. `tools/make-icon.py` (needs Pillow) scales it to
+every iOS 9 size in `Resources/` (`Icon-60@2x/@3x`, `Icon-40`, `Icon-Small`) plus 512/1024 px
+artwork in `icon/`. Replace the source PNG and rerun the script to change the icon.
+iOS rounds the corners itself, so the PNGs are square and opaque.
