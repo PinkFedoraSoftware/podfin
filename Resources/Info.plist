@@ -8,6 +8,26 @@
 	<string>Podfin</string>
 	<key>CFBundleExecutable</key>
 	<string>Podfin</string>
+	<key>CFBundleIconFiles</key>
+	<array>
+		<string>Icon-60</string>
+		<string>Icon-40</string>
+		<string>Icon-Small</string>
+	</array>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>Icon-60</string>
+				<string>Icon-40</string>
+				<string>Icon-Small</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+	</dict>
 	<key>CFBundleIdentifier</key>
 	<string>net.jeremedia.podfin</string>
 	<key>CFBundleInfoDictionaryVersion</key>
