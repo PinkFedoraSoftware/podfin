@@ -2,7 +2,7 @@
 """Writes Podfin.xcodeproj for running Podfin in the iOS Simulator (Xcode 9 / 10).
 
 The Theos Makefile stays the device build. This project compiles the same
-Sources/*.m for the simulator. Re-run after adding or removing a source file:
+Sources/*.m for the simulator. Re-run after adding or removing a source file or a PNG in Resources/:
 
     python3 tools/gen-xcodeproj.py
 """
@@ -36,7 +36,7 @@ def q(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
 
 
-def build_pbxproj(sources):
+def build_pbxproj(sources, resources=()):
     impl = [f for f in sources if f.endswith(".m")]
     proj, target, product = oid("project"), oid("target"), oid("product")
     main_group = oid("group", "main")
@@ -60,6 +60,8 @@ def build_pbxproj(sources):
         w(f"\t\t{oid('build', f)} /* {f} in Sources */ = {{isa = PBXBuildFile; fileRef = {oid('file', f)} /* {f} */; }};\n")
     for fw in FRAMEWORKS:
         w(f"\t\t{oid('build', fw)} /* {fw}.framework in Frameworks */ = {{isa = PBXBuildFile; fileRef = {oid('fw', fw)} /* {fw}.framework */; }};\n")
+    for f in resources:
+        w(f"\t\t{oid('build', 'res', f)} /* {f} in Resources */ = {{isa = PBXBuildFile; fileRef = {oid('file', 'Resources', f)} /* {f} */; }};\n")
     w("/* End PBXBuildFile section */\n")
 
     w("\n/* Begin PBXFileReference section */\n")
@@ -68,6 +70,8 @@ def build_pbxproj(sources):
         kind = "sourcecode.c.objc" if f.endswith(".m") else "sourcecode.c.h"
         w(f"\t\t{oid('file', f)} /* {f} */ = {{isa = PBXFileReference; lastKnownFileType = {kind}; path = {q(f)}; sourceTree = \"<group>\"; }};\n")
     w(f"\t\t{plist_ref} /* Info.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = \"<group>\"; }};\n")
+    for f in resources:
+        w(f"\t\t{oid('file', 'Resources', f)} /* {f} */ = {{isa = PBXFileReference; lastKnownFileType = image.png; path = {q(f)}; sourceTree = \"<group>\"; }};\n")
     w(f"\t\t{ent_ref} /* entitlements.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = entitlements.plist; sourceTree = \"<group>\"; }};\n")
     w(f"\t\t{make_ref} /* Makefile */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = \"<group>\"; }};\n")
     for fw in FRAMEWORKS:
@@ -95,7 +99,8 @@ def build_pbxproj(sources):
         w(f"\t\t\t\t{cid} /* {cname} */,\n")
     w("\t\t\t);\n\t\t\tsourceTree = \"<group>\";\n\t\t};\n")
     group(src_group, "Sources", [(oid("file", f), f) for f in sources], path="Sources")
-    group(res_group, "Resources", [(plist_ref, "Info.plist")], path="Resources")
+    group(res_group, "Resources", [(plist_ref, "Info.plist")] + [(oid("file", "Resources", f), f) for f in resources],
+          path="Resources")
     group(fw_group, "Frameworks", [(oid("fw", fw), fw + ".framework") for fw in FRAMEWORKS])
     group(prod_group, "Products", [(product, "Podfin.app")])
     w("/* End PBXGroup section */\n")
@@ -122,7 +127,10 @@ def build_pbxproj(sources):
 
     w("\n/* Begin PBXResourcesBuildPhase section */\n")
     w(f"\t\t{p_resources} /* Resources */ = {{\n\t\t\tisa = PBXResourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n"
-      "\t\t\tfiles = (\n\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t};\n")
+      "\t\t\tfiles = (\n")
+    for f in resources:
+        w(f"\t\t\t\t{oid('build', 'res', f)} /* {f} in Resources */,\n")
+    w("\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t};\n")
     w("/* End PBXResourcesBuildPhase section */\n")
 
     w("\n/* Begin PBXShellScriptBuildPhase section */\n")
@@ -254,7 +262,9 @@ SCHEME = """<?xml version="1.0" encoding="UTF-8"?>
 
 def main():
     sources = sorted(f for f in os.listdir(os.path.join(ROOT, "Sources")) if f.endswith((".m", ".h")))
-    pbxproj, target = build_pbxproj(sources)
+    # App icons and any other images Theos would copy from Resources/.
+    resources = sorted(f for f in os.listdir(os.path.join(ROOT, "Resources")) if f.endswith(".png"))
+    pbxproj, target = build_pbxproj(sources, resources)
     out = os.path.join(ROOT, "Podfin.xcodeproj")
     os.makedirs(os.path.join(out, "xcshareddata", "xcschemes"), exist_ok=True)
     with open(os.path.join(out, "project.pbxproj"), "w") as fh:
