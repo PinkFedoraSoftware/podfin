@@ -64,3 +64,7 @@ shows the NSURLError code; -1202 means the certificate still isn't trusted.
 `Resources/` (`Icon-60@2x/@3x`, `Icon-40`, `Icon-Small`) plus 512/1024 px artwork in `icon/`.
 Edit the colours or shapes in the script and rerun it; `--preview` also writes a 1024 px
 `icon-preview.png`. iOS rounds the corners itself, so the PNGs are square and opaque.
+
+DISCLAIMER 1: This project was just for my own use, not really intended to be useful for most people.
+DISCLAIMER 2: This project was made using Claude CLI.
+DISCLAIMER 3: This project is not affiliated with the Jellyfin project or Apple Inc. 
